@@ -36,6 +36,8 @@
 - [ ] T012 [P] [US3] Acceptance test(s) for US3 (`<test path>`)
 - [ ] T013 [US3] Implement [capability] (`<path>`)
 
+**Checkpoint:** US3 works independently.
+
 ## Phase 6 — Polish *(cross-cutting, after stories)*
 - [ ] T014 [P] Security pass on the changed surface (delegate to `security-auditor`)
 - [ ] T015 [P] Performance pass on hot paths (delegate to `performance-optimizer`)
@@ -44,8 +46,28 @@
 
 ---
 
+## Session State
+
+> Maintained by `/agent-implement` at every checkpoint. **Completed** work is the checked boxes
+> above — don't duplicate it here. This section carries what the boxes can't: where the build
+> stopped, why it's stuck, and what was decided mid-build that isn't in `plan.md`.
+> A new session reads this block first to resume without re-deriving context.
+
+**In progress:** [T### — files being touched] *(or: none — clean checkpoint)*
+
+**Blockers:** [what stopped progress, and who/what unblocks it] *(or: none)*
+
+**Decisions made during build:** *(choices not already in `plan.md`; a decision that contradicts
+`plan.md` or the constitution is a plan change — surface it, don't record it silently)*
+- [decision]: [rationale]
+
+**Last checkpoint:** [phase name] — [date]
+
+---
+
 ## Dependencies & parallelization
 - **Setup → Foundational → User Stories → Polish.** Phases are ordered; the checkpoints are gates.
+- At most 7 tasks between checkpoints. Split a longer phase with an extra checkpoint.
 - Within a phase, **[P]** tasks touch different files and may run together.
 - Across stories: once Foundational is done, US1/US2/US3 are independent and can be parallelized
   across people/agents — implement in priority order if sequential.

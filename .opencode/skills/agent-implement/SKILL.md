@@ -25,14 +25,35 @@ checkpoints, and keep the code faithful to `spec.md` and `plan.md`.
      validation and error handling.
 3. **Respect `[P]`.** Parallelizable tasks (different files, no unfinished dependency) may be done
    together; everything else is sequential.
-4. **Polish phase — delegate to specialists** (spawn via the Task tool):
+4. **Stop at every checkpoint.** A checkpoint is a hard gate, not a comment. At each one:
+   - Tick the completed tasks in `tasks.md` and update its **Session State** block (in progress,
+     blockers, decisions made during build, last checkpoint).
+   - Output a **CHECKPOINT SUMMARY**:
+     ```
+     ### CHECKPOINT — <phase name>
+     Files changed: <path> — <what changed>
+     Tests:         <pass / fail / added / N/A>
+     Risks:         <breaking changes, untested paths, assumptions made>
+     Next phase:    <what comes after, and its first task>
+     ```
+   - Then **stop and wait for approval**. Never cross two checkpoints in one turn — that is the
+     gate doing nothing. If the user pre-authorized an unattended run, still write the summary and
+     Session State at each checkpoint before continuing, so a lost session can resume from the file.
+5. **Polish phase — delegate to specialists** (spawn via the Task tool):
    - **`security-auditor`** → audit the changed surface; fix Critical/High.
    - **`performance-optimizer`** → profile and optimize the hot paths.
    - **`devops-engineer`** → deployment/runbook, CI, observability for what shipped.
-5. **Close the loop.** Run `agent-analyze` once more to confirm code ↔ spec ↔ plan ↔ tasks agree.
+6. **Close the loop.** Run `agent-analyze` once more to confirm code ↔ spec ↔ plan ↔ tasks agree.
+
+## Resuming a run
+If `tasks.md` already has checked boxes, this is a resume, not a fresh start. Read `tasks.md`
+(Session State first), `spec.md`, and `plan.md` before writing any code, and pick up at the first
+unchecked task in the earliest incomplete phase. Do not re-do checked tasks; if a checked task
+looks wrong, say so and ask — don't silently redo it.
 
 ## Output
 - The implemented feature (real files), with tasks checked off in `tasks.md`.
+- A CHECKPOINT SUMMARY at each phase gate, and a current Session State block in `tasks.md`.
 - Acceptance tests passing per user story.
 - Polish summary: security findings fixed, performance wins, deployment notes.
 - Final consistency verdict.
@@ -41,6 +62,8 @@ checkpoints, and keep the code faithful to `spec.md` and `plan.md`.
 - Build only what the tasks specify. A needed-but-missing task means the plan/tasks are incomplete —
   go back and add it, don't freelance scope.
 - Behavior must match the spec's acceptance criteria; don't "improve" beyond it silently.
+- If a new request contradicts `spec.md`, `plan.md`, or a decision recorded in Session State, name
+  the conflict and ask before writing code.
 - Everything runs in-session via personas/subagents — no external LLM (Constitution Article VII).
 - **Governance files are off-limits.** Implementation agents must not modify
   `.specify/memory/constitution.md`, `.specify/templates/`, `CLAUDE.md`, `INSTALL.md`,

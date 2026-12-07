@@ -10,6 +10,7 @@ Validates a completed tasks.md (work breakdown) before implementation begins.
 - [ ] Parallel markers [P] are used correctly (indicates true independence)
 - [ ] No circular dependencies exist
 - [ ] Ordering supports phased rollout (MVP → V1 → V2)
+- [ ] No more than 7 tasks between checkpoints
 
 ## Task Completeness
 

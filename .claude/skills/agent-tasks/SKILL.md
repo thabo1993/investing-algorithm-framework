@@ -27,7 +27,8 @@ sequenced `tasks.md` that an engineer — or the `/agent-implement` pipeline —
    - Each user story in the spec → its own phase with an acceptance-test task **before** its
      implementation tasks.
 3. **Order by phase:** Setup → Foundational (blocking) → User Story phases (priority order) →
-   Polish. Put checkpoints between phases.
+   Polish. Put checkpoints between phases. Keep at most 7 tasks between checkpoints; split a longer
+   phase with an extra **Checkpoint:** at a point that can be verified.
 4. **Mark parallelism.** Tag `[P]` only where tasks touch different files with no unfinished
    dependency. Tag each story task with its `[US#]` for traceability.
 5. **Use the format** `[ID] [P?] [Story] Description (file path)` and include concrete paths from
